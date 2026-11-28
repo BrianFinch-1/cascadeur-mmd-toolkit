@@ -2,17 +2,17 @@
 
 **最新正式版 / Latest stable release: [查看最新版 v1.2 · Latest Release](https://github.com/BrianFinch-1/cascadeur-mmd-toolkit/releases/latest)**
 
-**[下载 v1.2 安装包 / Download Installer ZIP](https://github.com/BrianFinch-1/cascadeur-mmd-toolkit/releases/download/v1.2/cascadeur-MMD-toolkit-1.2.zip)** · **[中英使用教程 / User Guide PDF](https://github.com/BrianFinch-1/cascadeur-mmd-toolkit/releases/download/v1.2/User-Guide.zh-en.pdf)** · [历史版本 / All releases](https://github.com/BrianFinch-1/cascadeur-mmd-toolkit/releases)
+**[下载 v1.2 安装包 / Download Installer ZIP](https://github.com/BrianFinch-1/cascadeur-mmd-toolkit/releases/download/v1.2/cascadeur-MMD-toolkit-1.21.zip)** · **[中英使用教程 / User Guide PDF](https://github.com/BrianFinch-1/cascadeur-mmd-toolkit/releases/download/v1.2/User-Guide.zh-en.pdf)** · [历史版本 / All releases](https://github.com/BrianFinch-1/cascadeur-mmd-toolkit/releases)
 
-![cascadeur MMD toolkit 1.2 release cover](docs/images/01-cover.png)
+![cascadeur MMD toolkit 1.21 release cover](docs/images/01-cover.png)
 
 面向 Cascadeur 的 MMD 骨骼动画工具集，支持 VMD 导入、VMD 导出和生成 Rig 清理。
 
 An MMD skeletal animation toolkit for Cascadeur, with VMD import, VMD export and generated-rig cleanup.
 
-**兼容 Cascadeur 2026.1.3 与 2026.2（Windows x64）。** 安装器按宿主实际脚本接口选择路线。旧版所需的最小 Python/Qt 绑定已包含在安装包内，无需另装 Python、Blender、MMD 或桥接插件。
+**兼容最新版 Cascadeur 2026.3（Windows x64），也支持 2026.1.3 和 2026.2 系列。** 安装器按宿主实际脚本接口选择路线。旧版所需的最小 Python/Qt 绑定已包含在安装包内，无需另装 Python、Blender、MMD 或桥接插件。
 
-**For Cascadeur 2026.1.3 and 2026.2 on Windows x64.** The installer selects the route using the host scripting interfaces. Required minimal legacy bindings are bundled; no separate Python, Blender, MMD or bridge plugin is needed.
+**Supports the latest Cascadeur 2026.3 on Windows x64, alongside 2026.1.3 and the 2026.2 series.** The installer selects the route using the host scripting interfaces. Required minimal legacy bindings are bundled; no separate Python, Blender, MMD or bridge plugin is needed.
 
 请下载上方安装包；GitHub 自动生成的 Source code 压缩包只包含此发布仓库的说明和文档，不是插件安装包。
 
@@ -24,7 +24,13 @@ Use the installation ZIP above. GitHub's automatic Source code archives contain 
 - **Export VMD**：从场景实际骨骼运动导出，人物可根据骨架条件选择 FK 或 IK；多模型分别输出。Export evaluated skeletal animation, with FK/IK choices where supported and separate files for multiple models.
 - **Scene Clean**：在当前帧复位检测模型的控制器，再移除生成 Rig，保留网格、骨架和 Armature。Reset controls at the current frame and remove generated rigs while retaining meshes, skeletons and armatures.
 
-## 1.2 更新 Changes
+## 1.21 更新 Changes
+
+- **新增最新版 Cascadeur 2026.3 兼容。** 使用宿主自带的脚本接口、Python 和 Qt，沿用原有菜单与操作流程。 **Adds support for the latest Cascadeur 2026.3.** Uses the host scripting APIs, Python and Qt with the existing menus and workflow.
+- 修复 2026.3 因骨骼绑定接口迁移导致的 VMD 导入失败。 Fixes VMD import failures caused by relocated bone-binding APIs in 2026.3.
+- 改善缺少匹配 PMX 时精简骨架的腿部动作还原，继续使用原有 Rig 和控制器。 Improves leg motion on simplified rigs when a matching PMX is unavailable and retains the existing rig and controllers.
+
+### 1.2
 
 人物 VMD 导入沿用已有 Rig 和控制器绑定，并保留选区外动画。人物骨骼导入和导出覆盖身体、必要变形辅助骨与眼球。
 
@@ -55,9 +61,9 @@ Preserves original evaluated poses at integer frames outside the import interval
 
 Import preserves existing timeline IK/FK and fixation settings. This update fixes missing optional APIs on legacy hosts and an extra solve during verification that could alter baked poses and report failure. Restart Cascadeur after updating; re-import into an original project copy when needed.
 
-已测试版本包括 2026.1.3 与 2026.2 系列；这不是版本白名单。安装与运行检查实际 API、所需符号和 ABI，必要能力不足会报告具体原因。
+已验证 Cascadeur 2026.1.3、2026.2 系列和 2026.3 的对应安装路线。安装与运行检查实际 API、所需符号和 ABI，必要能力不足会报告具体原因。
 
-Tested versions include 2026.1.3 and the 2026.2 series; these are not a version allowlist. Installation and runtime check actual APIs, required symbols and ABI, with specific errors for missing requirements.
+Installation routes have been verified for Cascadeur 2026.1.3, the 2026.2 series and 2026.3. Installation and runtime check actual APIs, required symbols and ABI, with specific errors for missing requirements.
 
 ## 安装 Install
 
@@ -110,7 +116,8 @@ Scene Clean执行前确认 / Confirmation before removing generated rigs
 - 人物导入沿用已有 Cascadeur Rig 和控制器绑定。导入选区外保留原有关键帧、姿态和 FK/Free 等标记。建议在工程副本中检查选区边界。叠加动画、原生循环和混入无关对象的共享层有兼容限制。 Character import keeps the existing Cascadeur rig and controller bindings. Existing keys, poses and markers such as FK/Free outside the import range are preserved. Check the selection boundaries in a project copy. Additive animation, native cycles and layers shared with unrelated objects have compatibility limits.
 - 人物导入和导出处理身体、必要变形辅助骨与眼球。头发、衣饰等独立次要运动不在人物处理范围内。导入保留工程中已有的这些次要轨道。道具使用独立的骨骼处理方式。 Character import and export cover the body, required deformation helpers and eyeballs. Independent secondary motion such as hair and clothing is outside the character scope. Import preserves those existing project tracks. Props use their own skeletal processing.
 
-- 面向 Windows x64；安装器检查 CPython 3.11、Qt ABI、NumPy 和官方脚本能力，并在旧版安装随包最小绑定。This release checks the host capabilities and adds bundled minimal bindings on the legacy route.
+- 少数手腕辅助点与旋转轴近乎共线的角色可能在导入时触发控制器校验失败。收到「场景中可能保留部分动画」提示时，请保留报告，并从未修改的工程副本重新开始。 Some rigs with wrist helper points nearly collinear with the rotation axis can fail controller validation on import. If the result warns of partial animation, keep the report and reopen an unchanged project copy.
+- 安装器检查宿主 Python、Qt、NumPy 及官方脚本接口。2026.3 使用宿主自带的运行环境。 The installer checks the host Python, Qt, NumPy and official scripting APIs. The 2026.3 integration uses the host runtime.
 - 插件不会转换 Cascadeur 工程格式；旧版无法打开的新版场景仍需兼容版本保存的工程。The toolkit does not convert project formats. Use a project supported by your host version.
 - 主要范围为骨骼动画和必要 IK 状态；不导出表情、相机或灯光。Export covers skeletal animation and necessary IK states, not morphs, cameras or lights.
 - 不同模型的层级、比例、初始姿势和附加变换会影响动作效果。新模型先测试短片段，再检查手指、膝盖、脚踝及脚部接触。Model differences affect playback; test a short clip and inspect the result.
