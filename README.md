@@ -1,140 +1,109 @@
 # cascadeur MMD toolkit
 
-**最新正式版 / Latest stable release: [查看最新版 v1.2 · Latest Release](https://github.com/BrianFinch-1/cascadeur-mmd-toolkit/releases/latest)**
+**[下载 v1.22 安装包 / Download installer ZIP](https://github.com/BrianFinch-1/cascadeur-mmd-toolkit/releases/download/v1.22/cascadeur-MMD-toolkit-1.22.zip)** · **[中英双语教程 / User guide PDF](https://github.com/BrianFinch-1/cascadeur-mmd-toolkit/releases/download/v1.22/User-Guide.zh-en.pdf)** · [最新版 / Latest release](https://github.com/BrianFinch-1/cascadeur-mmd-toolkit/releases/latest) · [历史版本 / All releases](https://github.com/BrianFinch-1/cascadeur-mmd-toolkit/releases)
 
-**[下载 v1.2 安装包 / Download Installer ZIP](https://github.com/BrianFinch-1/cascadeur-mmd-toolkit/releases/download/v1.2/cascadeur-MMD-toolkit-1.21.zip)** · **[中英使用教程 / User Guide PDF](https://github.com/BrianFinch-1/cascadeur-mmd-toolkit/releases/download/v1.2/User-Guide.zh-en.pdf)** · [历史版本 / All releases](https://github.com/BrianFinch-1/cascadeur-mmd-toolkit/releases)
+![cascadeur MMD toolkit 1.22](docs/images/01-cover.png)
 
-![cascadeur MMD toolkit 1.21 release cover](docs/images/01-cover.png)
+在 Cascadeur 中为 MMD 角色和道具导入 VMD 骨骼动画，导出 FK 或 IK 动作，并按需清理生成的控制 Rig。
 
-面向 Cascadeur 的 MMD 骨骼动画工具集，支持 VMD 导入、VMD 导出和生成 Rig 清理。
+Import VMD skeletal motion for MMD characters and props in Cascadeur, export FK or IK animation, and remove generated control rigs when needed.
 
-An MMD skeletal animation toolkit for Cascadeur, with VMD import, VMD export and generated-rig cleanup.
+**支持 Windows x64 的 Cascadeur 2026.1.3、2026.2 系列和 2026.3 系列，包含 2026.3.2。**
 
-**兼容最新版 Cascadeur 2026.3（Windows x64），也支持 2026.1.3 和 2026.2 系列。** 安装器按宿主实际脚本接口选择路线。旧版所需的最小 Python/Qt 绑定已包含在安装包内，无需另装 Python、Blender、MMD 或桥接插件。
+**Supports Cascadeur 2026.1.3 and the 2026.2 and 2026.3 series on Windows x64, including 2026.3.2.**
 
-**Supports the latest Cascadeur 2026.3 on Windows x64, alongside 2026.1.3 and the 2026.2 series.** The installer selects the route using the host scripting interfaces. Required minimal legacy bindings are bundled; no separate Python, Blender, MMD or bridge plugin is needed.
+请下载上方的 `cascadeur-MMD-toolkit-1.22.zip`。GitHub 自动生成的 Source code 压缩包只包含说明、教程和配图。可用 [SHA-256 校验值](SHA256SUMS.txt)核对下载文件。
 
-请下载上方安装包；GitHub 自动生成的 Source code 压缩包只包含此发布仓库的说明和文档，不是插件安装包。
+Use `cascadeur-MMD-toolkit-1.22.zip` for installation. The automatic GitHub source archives contain documentation and images only. Check your files against [SHA256SUMS.txt](SHA256SUMS.txt).
 
-Use the installation ZIP above. GitHub's automatic Source code archives contain only this distribution repository's documentation, not the plugin installer.
+## [1.22 更新 / Changes](https://github.com/BrianFinch-1/cascadeur-mmd-toolkit/releases/tag/v1.22)
 
-## 功能 Features
+- **修复 Cascadeur 2026.3.2 退出崩溃。** 关闭软件或快速切换场景时，工具集会合并重复的菜单刷新请求。
+  **Fixes a crash when closing Cascadeur 2026.3.2.** Repeated menu refresh requests are grouped when scenes change.
+- 改善多角色工程的绑定识别。Scene Clean 在开始复位前检查各角色的控制器绑定，遇到缺失或错误引用时会提示。
+  Improves rig detection in multi-character projects. Scene Clean checks controller bindings across characters before resetting them and reports missing or incorrect references.
+- 改善道具动画末尾的处理。导出保留道具骨名的 `.L` 和 `.R` 后缀，并提示无法准确写入 VMD 的骨名。
+  Improves handling of the last interval of prop animation. Export preserves `.L` and `.R` suffixes on prop bones and reports names that VMD cannot store accurately.
+- 改进安装和恢复时的文件冲突检查，保留安装后被其他程序修改的文件。
+  Installation and recovery now check for file conflicts and protect files changed by other programs.
 
-- **Import VMD**：选择已识别的 MMD 人物或受支持道具，将 VMD 骨骼动作写入时间轴。一次选择多个模型时，它们共用同一份 VMD。Import skeletal motion into detected characters or supported props. Multiple models selected together share the same VMD.
-- **Export VMD**：从场景实际骨骼运动导出，人物可根据骨架条件选择 FK 或 IK；多模型分别输出。Export evaluated skeletal animation, with FK/IK choices where supported and separate files for multiple models.
-- **Scene Clean**：在当前帧复位检测模型的控制器，再移除生成 Rig，保留网格、骨架和 Armature。Reset controls at the current frame and remove generated rigs while retaining meshes, skeletons and armatures.
+## 安装与恢复 / Install and restore
 
-## 1.21 更新 Changes
+1. 下载并**完整解压**安装包。关闭要更新的 Cascadeur。
+   Download and **extract the entire ZIP**, then close the target Cascadeur installation.
+2. 双击 **Install.cmd**。粘贴直接包含 `cascadeur.exe` 的安装目录，例如 `C:\Program Files\Cascadeur26.3`，按 Enter。
+   Run **Install.cmd**, enter the folder containing `cascadeur.exe`, and press Enter.
+3. 若 Windows 请求管理员权限，核对路径后允许。安装成功后记下备份目录，重新启动 Cascadeur。
+   Check the path before accepting any Windows administrator prompt. Keep the backup path shown after installation and restart Cascadeur.
 
-- **新增最新版 Cascadeur 2026.3 兼容。** 使用宿主自带的脚本接口、Python 和 Qt，沿用原有菜单与操作流程。 **Adds support for the latest Cascadeur 2026.3.** Uses the host scripting APIs, Python and Qt with the existing menus and workflow.
-- 修复 2026.3 因骨骼绑定接口迁移导致的 VMD 导入失败。 Fixes VMD import failures caused by relocated bone-binding APIs in 2026.3.
-- 改善缺少匹配 PMX 时精简骨架的腿部动作还原，继续使用原有 Rig 和控制器。 Improves leg motion on simplified rigs when a matching PMX is unavailable and retains the existing rig and controllers.
+需要恢复时，关闭对应的 Cascadeur，运行 **Restore.cmd**，输入安装时记录的备份目录。遇到文件冲突时，保留备份并确认文件来源。
 
-### 1.2
+To restore the previous files, close Cascadeur, run **Restore.cmd**, and enter the backup directory shown during installation. If a file conflict is reported, keep the backup and check what changed.
 
-人物 VMD 导入沿用已有 Rig 和控制器绑定，并保留选区外动画。人物骨骼导入和导出覆盖身体、必要变形辅助骨与眼球。
+安装器会检查目标版本提供的脚本接口和运行环境。2026.3 系列使用 Cascadeur 自带的 Python 和 Qt。运行工具集无需单独安装 Python、Blender 或 MMD。
 
-Character VMD import keeps the existing rig and controller bindings and preserves animation outside the selected range. Character skeletal import and export cover the body, required deformation helpers and eyeballs.
+The installer checks the scripting interfaces and runtime provided by the selected host. The 2026.3 series uses the Python and Qt libraries included with Cascadeur. The toolkit runs without separate Python, Blender or MMD installations.
 
-改善多角色和道具的处理。道具导入遇到未完成写入时会报告具体结果。
+## 使用 / Using the toolkit
 
-Improves multi-character and prop handling. Prop import reports when a write does not complete.
+先打开已经保存的 `.casc` 工程，确认模型、骨架和控制器绑定正确。建议用工程副本试一小段动画。
 
-FK 导出保留独立承担蒙皮权重的普通脚尖，并为单侧腿模型写入已有脚部 IK 的关闭状态。导出入口和保存框的定位与关闭行为也已修复。
+Open a saved `.casc` project and check the model, skeleton and control bindings. Test a short clip on a working copy first.
 
-FK export preserves ordinary toe bones with independent skin weights and writes disabled foot IK states for single-sided rigs. This release also fixes where the export command appears and how the save dialog closes.
+安装包附带 Quick Rigging Tool 预设和七张参考图。用 Blender 的 MMD Tools 导入 PMX/PMD 时，取消 L/R 后缀重命名。进入 Cascadeur 的 Quick Rigging Tool，导入随包预设，核对 `pelvis` 对应「腰」、武器槽留空，再按教程检查手指、腿部与捩骨。
 
-### 1.12
+The ZIP includes the Quick Rigging Tool preset and seven reference images. Disable L/R suffix renaming when importing PMX/PMD with MMD Tools in Blender. Load the preset in Cascadeur, check that `pelvis` maps to 腰, leave the weapon slots empty, and verify the fingers, legs and twist bones against the guide.
 
-修复旧 Rig 首次迁移时要求从第 0 帧覆盖全部已有动画的问题。可从所选目标帧段导入，短片段导入保留后续原动画，重复分段及原动画尾部之后的导入也受支持。
+- **File → Import → Import VMD**　选择模型和 VMD 文件。多选模型共用一份动作。
+  Select the models and a VMD file. Selected models share the same motion.
+- **File → Export → Export VMD**　选择模型、可用的 FK 或 IK 策略及保存位置。仅导出道具时直接使用道具骨骼轨道。
+  Choose the models, an available FK or IK strategy and a destination. Props exported alone use their own bone tracks.
+- **Scripts / Commands → cascadeur MMD toolkit → Scene Clean**　复位并移除生成的控制 Rig，保留骨架、网格和 Armature。此操作会修改工程，请先保留副本并核对确认窗口中的目标。
+  Reset and remove generated control rigs while retaining skeletons, meshes and armatures. Save a copy and review the listed targets before confirming.
 
-Fixes the old-rig migration restriction that required replacing all existing animation from frame 0. Import into a selected target interval, keep the remaining animation after a short import, and import successive segments or beyond the original timeline end.
+### 时间轴 / Timeline
 
-保留区间外整数帧的实际动作及原有 IK/FK、固定标记。原生控制通道转换时，区间外可能补入逐帧烘焙键并将稀疏曲线变为 Fixed/Step；原曲线形状、子帧插值与键数量不保证不变。请先使用工程副本。
+导入时，目标选区的起点对应源 VMD 第 0 帧。选中第 100–160 帧将导入源第 0–60 帧。未选区时从目标第 0 帧开始。导出将选区重新编号，从第 0 帧开始，按 30 fps 处理。
 
-Preserves original evaluated poses at integer frames outside the import interval and existing IK/FK and fixation settings. Native-channel conversion may insert baked keys outside the interval and replace sparse curves with Fixed/Step sampling; original curve shapes, subframe interpolation and key counts are not guaranteed. Use a project copy first.
+The first frame of the selection receives VMD frame 0. Selecting frames 100–160 imports source frames 0–60. Without a selection, import starts at frame 0. Export renumbers the chosen range from frame 0 using a 30 fps timeline.
 
-### 1.11
+## 界面预览 / Interface previews
 
+以下示例使用示意模型信息。The examples show sample model data.
 
-保留导入时间轴原有 IK/FK 与固定状态；修复旧宿主可选接口缺失导致的导入失败，以及导入后验证额外触发求解、改变姿态并报告失败的问题。升级后请重新启动 Cascadeur，必要时在原工程副本重新导入。
-
-Import preserves existing timeline IK/FK and fixation settings. This update fixes missing optional APIs on legacy hosts and an extra solve during verification that could alter baked poses and report failure. Restart Cascadeur after updating; re-import into an original project copy when needed.
-
-已验证 Cascadeur 2026.1.3、2026.2 系列和 2026.3 的对应安装路线。安装与运行检查实际 API、所需符号和 ABI，必要能力不足会报告具体原因。
-
-Installation routes have been verified for Cascadeur 2026.1.3, the 2026.2 series and 2026.3. Installation and runtime check actual APIs, required symbols and ABI, with specific errors for missing requirements.
-
-## 安装 Install
-
-1. **完整解压下载的 ZIP，再进入解压后的文件夹；不要在压缩包内直接双击 Install.cmd。** Extract the entire ZIP and open the extracted folder. Do not run Install.cmd from inside the archive.
-2. 关闭准备安装插件的 Cascadeur。Close the Cascadeur installation you intend to update.
-3. 双击 **Install.cmd**。Double-click **Install.cmd**.
-4. 粘贴直接包含 **cascadeur.exe** 的安装根目录并按 Enter，例如 `C:\Program Files\Cascadeur`。Paste the installation root containing **cascadeur.exe** and press Enter.
-5. 如有管理员权限提示，核对路径后允许。等待安装成功，保留备份目录，再重新启动 Cascadeur。Allow administrator access if requested after checking the path. Wait for success, keep the backup path and restart Cascadeur.
-
-安装窗口在成功、失败、取消后均保持显示，按提示按键关闭。需要恢复安装前文件时，关闭对应 Cascadeur，双击 **Restore.cmd** 并输入原备份目录。
-
-The console remains open after success, failure or cancellation. To restore previous installation files, close Cascadeur, run **Restore.cmd** and enter the original backup directory.
-
-## 使用 Use
-
-随安装包提供 Quick Rigging Tool 绑定预设和七张参考图，使用步骤见双语教程。
-
-The installer ZIP includes the Quick Rigging Tool preset and seven reference images. Follow the bilingual guide for setup.
-
-- 导入：**File → Import → Import VMD**，选择模型，再选择 VMD。Import: choose the model, then the VMD.
-- 导出：**File → Export → Export VMD**，选择模型、可用的 FK/IK 策略及输出位置。Export: choose models, an available strategy and a destination.
-- 清理：**Scripts / Commands → cascadeur MMD toolkit → Scene Clean**。执行前保留工程副本，确认窗口中列出的目标范围。Keep a project copy and review the confirmation before cleaning.
-
-先准备好 MMD 模型、骨架和有效控制绑定，并打开具有已保存路径的 `.casc` 工程。此工具不会自动为任意网格制作人物 Rig。
-
-Prepare the MMD model, skeleton and valid control bindings, then open a `.casc` project with a saved path. The toolkit does not automatically rig arbitrary meshes.
-
-导入选区的起点对应 VMD 第0帧，不会变速拉伸。例：选中100–160帧，会导入源0–60帧。未选区时从目标0帧开始。导出将所选片段重新编号为0帧起，按30 fps约定处理。
-
-The import range starts at source VMD frame 0 without time stretching. Selecting target frames 100–160 imports source frames 0–60. With no selection, import starts at target frame 0. Export renumbers the selected clip from 0 and follows a 30 fps convention.
-
-## 界面预览 Interface previews
-
-以下为插件界面示例，模型信息为示意数据。Interface examples below use illustrative model data.
-
-模型选择与绑定信息 / Model selection and binding details
+### 模型选择与绑定 / Model selection and bindings
 
 ![Model picker](docs/images/02-model-picker.png)
 
-人物FK/IK导出策略 / Character export strategy
+### 人物导出策略 / Character export strategies
 
 ![FK and IK export strategies](docs/images/03-export-strategy.png)
 
-Scene Clean执行前确认 / Confirmation before removing generated rigs
+### 场景清理确认 / Scene Clean confirmation
 
 ![Scene Clean confirmation](docs/images/04-scene-clean.png)
 
-## 注意 Notes
+## 使用限制 / Limitations
 
-- 人物导入沿用已有 Cascadeur Rig 和控制器绑定。导入选区外保留原有关键帧、姿态和 FK/Free 等标记。建议在工程副本中检查选区边界。叠加动画、原生循环和混入无关对象的共享层有兼容限制。 Character import keeps the existing Cascadeur rig and controller bindings. Existing keys, poses and markers such as FK/Free outside the import range are preserved. Check the selection boundaries in a project copy. Additive animation, native cycles and layers shared with unrelated objects have compatibility limits.
-- 人物导入和导出处理身体、必要变形辅助骨与眼球。头发、衣饰等独立次要运动不在人物处理范围内。导入保留工程中已有的这些次要轨道。道具使用独立的骨骼处理方式。 Character import and export cover the body, required deformation helpers and eyeballs. Independent secondary motion such as hair and clothing is outside the character scope. Import preserves those existing project tracks. Props use their own skeletal processing.
+- 人物动画覆盖身体、必要变形辅助骨、眼球和必要的 IK 状态。独立的头发、衣饰和表情轨道不参与人物导入导出。导出不包含相机和灯光。
+  Character motion covers the body, required deformation helpers, eyeballs and necessary IK states. Separate hair, clothing and expression tracks are excluded. Export omits cameras and lights.
+- 人物导入沿用已有 Rig。请检查选区边界。旧工程转换时，选区外的整数帧姿态可保留，键数量、稀疏曲线或子帧插值可能改变。叠加动画、原生循环和共享图层有兼容限制。
+  Import keeps existing character rigs. Check the range boundaries. Older projects may retain poses at integer frames while key counts, sparse curves or subframe interpolation change. Additive animation, native cycles and shared layers have limitations.
+- 导出提示使用场景骨架时，请用实际模型重放，检查手指、膝盖、脚踝和脚部接触。模型比例、绑定和自定义约束都会影响结果。
+  If export uses the scene skeleton, replay the motion on the target model and check fingers, knees, ankles and foot contact. Proportions, bindings and custom constraints affect playback.
+- 操作期间请保持当前工程和绑定不变。少数手腕辅助点接近旋转轴的模型仍可能触发校验提示。若导入提示可能保留部分动画，请保存报告并从未修改的副本重新开始。
+  Keep the current project and bindings unchanged during processing. Some wrist rigs with helper points close to the rotation axis may fail validation. If import reports a partial write, keep the report and reopen an unchanged copy.
+- 工具集不会转换工程格式。请使用当前 Cascadeur 版本可打开的工程。
+  The toolkit does not convert project formats. Use a project supported by your Cascadeur version.
 
-- 少数手腕辅助点与旋转轴近乎共线的角色可能在导入时触发控制器校验失败。收到「场景中可能保留部分动画」提示时，请保留报告，并从未修改的工程副本重新开始。 Some rigs with wrist helper points nearly collinear with the rotation axis can fail controller validation on import. If the result warns of partial animation, keep the report and reopen an unchanged project copy.
-- 安装器检查宿主 Python、Qt、NumPy 及官方脚本接口。2026.3 使用宿主自带的运行环境。 The installer checks the host Python, Qt, NumPy and official scripting APIs. The 2026.3 integration uses the host runtime.
-- 插件不会转换 Cascadeur 工程格式；旧版无法打开的新版场景仍需兼容版本保存的工程。The toolkit does not convert project formats. Use a project supported by your host version.
-- 主要范围为骨骼动画和必要 IK 状态；不导出表情、相机或灯光。Export covers skeletal animation and necessary IK states, not morphs, cameras or lights.
-- 不同模型的层级、比例、初始姿势和附加变换会影响动作效果。新模型先测试短片段，再检查手指、膝盖、脚踝及脚部接触。Model differences affect playback; test a short clip and inspect the result.
-- 若提示“已按场景骨架导出”，说明候选 PMX 未能完整匹配；请在原目标模型上检查重放，尤其是辅助骨和自定义约束。If export reports that the scene skeleton was used, the candidate PMX could not be fully matched. Check playback on the destination model, especially helper bones and custom constraints.
-- Scene Clean 会改变工程并移除生成控制器，不是每次导入/导出后的必做步骤。Scene Clean changes the project and is optional, not a routine post-export requirement.
-- 操作期间不要切换工程、改绑骨架或编辑动画。出现部分成功/部分动画提示时，按报告逐模型检查。Avoid scene edits during processing and inspect partial-result reports.
+## 异常反馈 / Report a problem
 
-## 异常反馈 Report a problem
+如遇异常，请保留出错时的原始文件。反馈时提供工具集和 Cascadeur 版本、复现步骤、完整截图和结果窗口所列的 JSON 报告。如可分享，请一并提供复现问题所需的 CASC、PMX 和 VMD。
 
-请联系发布者，说明插件版本、Cascadeur版本和复现步骤，并附上：**出现报错的CASC工程、该模型原版PMX、对应VMD，以及完整报错截图、JSON报告和日志**。请保留原始故障文件，便于重现。
+If an error occurs, keep the original files. Include the toolkit and Cascadeur versions, steps to reproduce, a screenshot and the JSON report shown in the result window. Where permitted, include the CASC, PMX and VMD files needed to reproduce it.
 
-Contact the author with the toolkit version, Cascadeur version and reproduction steps. Include the **failing CASC project, original PMX model, relevant VMD, full error screenshots, JSON reports and logs**.
+在 `%LOCALAPPDATA%\cascadeur MMD toolkit` 下查看导入报告（`bake_work`）、导出报告（`export_reports`）及日志（`toolkit.log`、`toolkit-native.log`、`toolkit-flow-trace.jsonl`）。分享前请检查文件中是否包含个人信息。
 
-日志与报告位于 `%LOCALAPPDATA%\cascadeur MMD toolkit`：导入报告在 `bake_work`，导出报告在 `export_reports`；主要日志为 `toolkit.log`、`toolkit-native.log` 和 `toolkit-flow-trace.jsonl`。优先提供报错窗口显示的具体报告文件。
+Find import reports in `bake_work`, export reports in `export_reports`, and logs under the folder above. Check for personal information before sharing files.
 
-Logs and reports are under the directory above. Prefer the exact report identified by the error window.
-
-运行依赖的第三方许可见 [THIRD_PARTY_LICENSES.txt](THIRD_PARTY_LICENSES.txt)。
-
-See [THIRD_PARTY_LICENSES.txt](THIRD_PARTY_LICENSES.txt) for third-party dependency notices.
+[第三方许可 / Third-party notices](THIRD_PARTY_LICENSES.txt)
